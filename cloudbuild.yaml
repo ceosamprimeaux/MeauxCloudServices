@@ -1,0 +1,12 @@
+# Cloud Build configuration for Cloud Run
+# This is optional - Cloud Run can use buildpacks automatically
+
+steps:
+  - name: 'gcr.io/cloud-builders/npm'
+    args: ['ci']
+
+  - name: 'gcr.io/cloud-builders/npm'
+    args: ['run', 'build']
+
+# Cloud Run will use buildpacks if this file is not specified
+# Buildpacks automatically detect Node.js and run npm install + npm start
